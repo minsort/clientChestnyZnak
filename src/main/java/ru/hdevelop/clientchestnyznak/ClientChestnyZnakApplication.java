@@ -10,7 +10,7 @@ public class ClientChestnyZnakApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(ClientChestnyZnakApplication.class, args);
-        CrptApi.IntroGoodsProducedRussian producedRussian = new CrptApi.IntroGoodsProducedRussian("http://", TimeUnit.SECONDS, 3);
+        CrptApi.IntroGoodsProducedRF producedRussian = new CrptApi.IntroGoodsProducedRF(TimeUnit.SECONDS, 3);
         producedRussian.createDocPutCirculationRF(new Object(), "jj");
     }
 

@@ -10,16 +10,8 @@ import java.util.concurrent.TimeUnit;
 public class CrptApi {
     @Getter
     private RateLimiter rateLimiter;
-    private String url;
-    private TimeUnit timeUnitString;
-    private int requestLimit;
 
-    public CrptApi(String url, TimeUnit timeUnitString, int requestLimit
-    ) {
-        this.url = url;
-        this.timeUnitString = timeUnitString;
-        this.requestLimit = requestLimit;
-
+    public CrptApi(TimeUnit timeUnitString, int requestLimit) {
         checkRequestLimit(requestLimit);
 
         RateLimiterConfig config = RateLimiterConfig.custom()
@@ -37,33 +29,13 @@ public class CrptApi {
         }
     }
 
-    private Duration toDuration(TimeUnit timeUnit) {
-        switch (timeUnit) {
-            case NANOSECONDS:
-                return Duration.ofNanos(1);
-            case MICROSECONDS:
-                return Duration.ofNanos(1000);
-            case MILLISECONDS:
-                return Duration.ofMillis(1);
-            case SECONDS:
-                return Duration.ofSeconds(1);
-            case MINUTES:
-                return Duration.ofMinutes(1);
-            case HOURS:
-                return Duration.ofHours(1);
-            case DAYS:
-                return Duration.ofDays(1);
-            default:
-                throw new IllegalArgumentException("Неподдерживаемый временной модуль: " + timeUnit);
-        }
-    }
-
-    public static class IntroGoodsProducedRussian {
+    public static class IntroGoodsProducedRF {
 
         private final CrptApi crptApi;
+        private final static String URL_CREATE_DOC = "https://ismp.crpt.ru/api/v3/lk/documents/create";
 
-        public IntroGoodsProducedRussian(String url, TimeUnit timeUnit, int requestLimit) {
-            this.crptApi = new CrptApi(url, timeUnit, requestLimit);
+        public IntroGoodsProducedRF(TimeUnit timeUnit, int requestLimit) {
+            this.crptApi = new CrptApi(timeUnit, requestLimit);
         }
 
         public void createDocPutCirculationRF(Object document, String signature) {
@@ -94,5 +66,4 @@ public class CrptApi {
             }
         }
     }
-
 }
