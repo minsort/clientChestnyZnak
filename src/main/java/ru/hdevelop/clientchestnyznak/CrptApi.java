@@ -89,7 +89,7 @@ public class CrptApi {
             int status = response.statusCode();
             String body = response.body();
 
-            CreateDocResponse createDocResponse = createDocResponse(status, body);
+            CreateDocResponse createDocResponse = createDocResponse(body);
             if (status >= 200 && status < 300) {
                 return createDocResponse;
             } else {
@@ -98,7 +98,7 @@ public class CrptApi {
             }
         }
 
-        CreateDocResponse createDocResponse(int status, String body) {
+        CreateDocResponse createDocResponse(String body) {
             try {
                 return crptApi.objectMapper.readValue(body, CreateDocResponse.class);
             } catch (JsonProcessingException e) {
