@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 
 public class CrptApi {
     @Getter
-    private RateLimiter rateLimiter;
+    private final RateLimiter rateLimiter;
 
     public CrptApi(TimeUnit timeUnitString, int requestLimit) {
         checkRequestLimit(requestLimit);
@@ -44,7 +44,7 @@ public class CrptApi {
         }
     }
 
-    public class TimeUnitConverter {
+    public static class TimeUnitConverter {
         private Duration toDuration(TimeUnit timeUnit) {
             switch (timeUnit) {
                 case NANOSECONDS:
