@@ -46,24 +46,16 @@ public class CrptApi {
 
     public static class TimeUnitConverter {
         private Duration toDuration(TimeUnit timeUnit) {
-            switch (timeUnit) {
-                case NANOSECONDS:
-                    return Duration.ofNanos(1);
-                case MICROSECONDS:
-                    return Duration.ofNanos(1000);
-                case MILLISECONDS:
-                    return Duration.ofMillis(1);
-                case SECONDS:
-                    return Duration.ofSeconds(1);
-                case MINUTES:
-                    return Duration.ofMinutes(1);
-                case HOURS:
-                    return Duration.ofHours(1);
-                case DAYS:
-                    return Duration.ofDays(1);
-                default:
-                    throw new IllegalArgumentException("Неподдерживаемый временной модуль: " + timeUnit);
-            }
+            return switch (timeUnit) {
+                case NANOSECONDS -> Duration.ofNanos(1);
+                case MICROSECONDS -> Duration.ofNanos(1_000);
+                case MILLISECONDS -> Duration.ofMillis(1);
+                case SECONDS -> Duration.ofSeconds(1);
+                case MINUTES -> Duration.ofMinutes(1);
+                case HOURS -> Duration.ofHours(1);
+                case DAYS -> Duration.ofDays(1);
+                default -> throw new IllegalArgumentException("Неподдерживаемый временной модуль: " + timeUnit);
+            };
         }
     }
 }
